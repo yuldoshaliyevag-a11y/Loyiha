@@ -57,6 +57,8 @@ button {
   cursor: pointer;
 }
 
+button:disabled { opacity: 0.6; }
+
 #message {
   margin-top: 18px;
   text-align: center;
@@ -98,14 +100,27 @@ button {
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-// Supabase sozlamalari
-const SUPABASE_URL = "https://mblapffvbpcuvrafodmi.supabase.co";
+const SUPABASE_URL =
+  "https://mblapffvbpcuvrafodmi.supabase.co";
+
 const SUPABASE_KEY = "sb_publishable_J_NrZLAHQiTgWBbIsvtzbw_l-_Pvn-H";
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
+
+const loginBox = document.getElementById("loginBox");
+const dashboard = document.getElementById("dashboard");
+const message = document.getElementById("message");
+
+// Dashboardni ko'rsatish
+function showDashboard(user) {
+  loginBox.style.display = "none";
+  dashboard.style.display = "block";
+  document.getElementById("userEmail").innerText =
+    "Siz kirdingiz: " + user.email;
+}
 
 // Login
 document.getElementById("loginForm")
@@ -114,7 +129,6 @@ document.getElementById("loginForm")
 
   const email = document.getElementById("email").value;
   const password = document.getElementById("password").value;
-  const message = document.getElementById("message");
   const button = document.getElementById("loginBtn");
 
   button.disabled = true;
@@ -122,39 +136,68 @@ document.getElementById("loginForm")
   message.style.color = "blue";
   message.innerText = "Iltimos, kuting...";
 
-  const { data, error } =
-    await supabaseClient.auth.signInWithPassword({
-      email: email,
-      password: password
-    });
+  try {
+    const { data, error } =
+      await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
 
-  button.disabled = false;
-  button.innerText = "Kirish";
+    if (error) throw error;
 
-  if (error) {
+    showDashboard(data.user);
+
+  } catch (error) {
     message.style.color = "red";
     message.innerText = "Xatolik: " + error.message;
+  } finally {
+    button.disabled = false;
+    button.innerText = "Kirish";
+  }
+});
+
+// Sahifa yangilanganda sessiyani tiklash
+async function checkSession() {
+  const { data, error } =
+    await supabaseClient.auth.getSession();
+
+  if (error) {
+    message.innerText = "Sessiyani tekshirishda xatolik.";
     return;
   }
 
-  document.getElementById("loginBox").style.display = "none";
-  document.getElementById("dashboard").style.display = "block";
-  document.getElementById("userEmail").innerText =
-    "Siz kirdingiz: " + data.user.email;
-});
+  if (data.session) {
+    showDashboard(data.session.user);
+  } else {
+    loginBox.style.display = "block";
+    dashboard.style.display = "none";
+  }
+}
 
 // Chiqish
 document.getElementById("logoutBtn")
 .addEventListener("click", async function() {
-  const { error } = await supabaseClient.auth.signOut();
+  const button = this;
+  button.disabled = true;
 
-  if (!error) {
-    document.getElementById("dashboard").style.display = "none";
-    document.getElementById("loginBox").style.display = "block";
+  try {
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) throw error;
+
+    dashboard.style.display = "none";
+    loginBox.style.display = "block";
     document.getElementById("loginForm").reset();
-    document.getElementById("message").innerText = "";
+    message.innerText = "";
+    } catch (error) {
+    alert("Xatolik: " + error.message);
+  } finally {
+    button.disabled = false;
   }
 });
+
+// Dastlabki tekshiruv
+checkSession();
 </script>
 
 </body>
