@@ -134,7 +134,9 @@ footer {
 <section class="hero" id="home">
   <h1>Kelajak sari birinchi qadam!</h1>
   <p>Biz zamonaviy va innovatsion veb-saytlar yaratamiz.</p>
-  <button onclick="welcome()">Boshlash</button>
+ <button id="startBtn" onclick="welcome()">
+  Boshlash
+</button>
 </section>
 
 <section class="services" id="services">
@@ -165,11 +167,15 @@ footer {
   © 2026 My Website. Barcha huquqlar himoyalangan.
 </footer>
 
-<script>
-function welcome() {
-  alert("Saytimizga xush kelibsiz!");
-}
-</script>
+let count = 0;
 
+function welcome() {
+    count++;
+
+    alert("Siz tugmani " + count + "-marta bosdingiz!");
+
+    document.getElementById("startBtn").innerText =
+        "Bosildi: " + count;
+}
 </body>
 </html>
