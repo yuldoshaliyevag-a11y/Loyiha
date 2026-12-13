@@ -132,6 +132,18 @@ document.getElementById("loginForm")
 
 });
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<script>
+const SUPABASE_URL = "https://mblapffvbpcuvrafodmi.supabase.co/rest/v1/L";
+const SUPABASE_KEY = "sb_publishable_J_NrZLAHQiTgWBbIsvtzbw_l-_Pvn-H";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+console.log("Supabase muvaffaqiyatli ulandi!");
+</script>
 </body>
 </html>
