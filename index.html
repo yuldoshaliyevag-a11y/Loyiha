@@ -3,12 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Professional Login</title>
+<title>My Website - Login</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -30,15 +28,8 @@ body {
   box-shadow: 0 15px 40px #0004;
 }
 
-h1 {
-  text-align: center;
-  color: #123b70;
-}
-
-p {
-  text-align: center;
-  color: #64748b;
-}
+h1 { text-align: center; color: #123b70; }
+p { text-align: center; color: #64748b; }
 
 label {
   display: block;
@@ -57,7 +48,7 @@ input {
 button {
   width: 100%;
   padding: 14px;
-  margin-top: 25px;
+  margin-top: 20px;
   background: #1764b0;
   color: white;
   border: none;
@@ -66,76 +57,49 @@ button {
   cursor: pointer;
 }
 
-button:hover {
-  background: #123b70;
-}
-
 #message {
   margin-top: 18px;
   text-align: center;
   font-weight: bold;
 }
+
+#dashboard { display: none; }
 </style>
 </head>
 
 <body>
 
-<div class="login-box">
+<div class="login-box" id="loginBox">
   <h1>MY WEBSITE</h1>
   <p>Tizimga kirish</p>
 
   <form id="loginForm">
-
     <label>Email manzilingiz</label>
-    <input
-      type="email"
-      id="email"
-      placeholder="example@gmail.com"
-      required
-    >
+    <input type="email" id="email"
+      placeholder="example@gmail.com" required>
 
     <label>Parolingiz</label>
-    <input
-      type="password"
-      id="password"
+    <input type="password" id="password"
       placeholder="Parolni kiriting"
-      required
-      minlength="6"
-    >
+      required minlength="6">
 
-    <button type="submit">Kirish</button>
-
+    <button type="submit" id="loginBtn">Kirish</button>
   </form>
 
   <div id="message"></div>
 </div>
 
-<script>
-document.getElementById("loginForm")
-.addEventListener("submit", function(event) {
+<div class="login-box" id="dashboard">
+  <h1>Xush kelibsiz!</h1>
+  <p id="userEmail"></p>
+  <button id="logoutBtn">Chiqish</button>
+</div>
 
-  event.preventDefault();
-
-  let email = document.getElementById("email").value;
-  let password = document.getElementById("password").value;
-
-  let message = document.getElementById("message");
-
-  if (!email || password.length < 6) {
-    message.style.color = "red";
-    message.innerText = "Ma'lumotlarni tekshiring!";
-  } else {
-    message.style.color = "green";
-    message.innerText =
-      "Ma'lumotlar qabul qilindi!";
-  }
-
-});
-</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-const SUPABASE_URL = "https://mblapffvbpcuvrafodmi.supabase.co/rest/v1/L";
+// Supabase sozlamalari
+const SUPABASE_URL = "https://mblapffvbpcuvrafodmi.supabase.co";
 const SUPABASE_KEY = "sb_publishable_J_NrZLAHQiTgWBbIsvtzbw_l-_Pvn-H";
 
 const supabaseClient = window.supabase.createClient(
@@ -143,7 +107,55 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_KEY
 );
 
-console.log("Supabase muvaffaqiyatli ulandi!");
+// Login
+document.getElementById("loginForm")
+.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+  const message = document.getElementById("message");
+  const button = document.getElementById("loginBtn");
+
+  button.disabled = true;
+  button.innerText = "Tekshirilmoqda...";
+  message.style.color = "blue";
+  message.innerText = "Iltimos, kuting...";
+
+  const { data, error } =
+    await supabaseClient.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+
+  button.disabled = false;
+  button.innerText = "Kirish";
+
+  if (error) {
+    message.style.color = "red";
+    message.innerText = "Xatolik: " + error.message;
+    return;
+  }
+
+  document.getElementById("loginBox").style.display = "none";
+  document.getElementById("dashboard").style.display = "block";
+  document.getElementById("userEmail").innerText =
+    "Siz kirdingiz: " + data.user.email;
+});
+
+// Chiqish
+document.getElementById("logoutBtn")
+.addEventListener("click", async function() {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (!error) {
+    document.getElementById("dashboard").style.display = "none";
+    document.getElementById("loginBox").style.display = "block";
+    document.getElementById("loginForm").reset();
+    document.getElementById("message").innerText = "";
+  }
+});
 </script>
+
 </body>
 </html>
