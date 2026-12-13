@@ -86,6 +86,9 @@ button:disabled { opacity: 0.6; }
       required minlength="6">
 
     <button type="submit" id="loginBtn">Kirish</button>
+    <button type="button" id="signupBtn">
+  Ro‘yxatdan o‘tish
+</button>
   </form>
 
   <div id="message"></div>
@@ -173,7 +176,51 @@ async function checkSession() {
     dashboard.style.display = "none";
   }
 }
+// Ro'yxatdan o'tish
+document.getElementById("signupBtn")
+.addEventListener("click", async function() {
 
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  if (!email || password.length < 6) {
+    message.style.color = "red";
+    message.innerText =
+      "Email kiriting va parol kamida 6 ta belgidan iborat bo‘lsin.";
+    return;
+  }
+
+  const button = this;
+  button.disabled = true;
+  button.innerText = "Ro‘yxatdan o‘tilmoqda...";
+
+  try {
+    const { data, error } =
+      await supabaseClient.auth.signUp({
+        email: email,
+        password: password
+      });
+
+    if (error) throw error;
+
+    message.style.color = "green";
+
+    if (data.session) {
+      message.innerText = "Ro‘yxatdan o‘tish muvaffaqiyatli!";
+      showDashboard(data.user);
+    } else {
+      message.innerText =
+        "Hisob yaratildi! Emailingizni tekshiring va tasdiqlang.";
+    }
+
+  } catch (error) {
+    message.style.color = "red";
+    message.innerText = "Xatolik: " + error.message;
+  } finally {
+    button.disabled = false;
+    button.innerText = "Ro‘yxatdan o‘tish";
+  }
+});
 // Chiqish
 document.getElementById("logoutBtn")
 .addEventListener("click", async function() {
