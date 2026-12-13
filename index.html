@@ -3,179 +3,135 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My First Website</title>
+<title>Professional Login</title>
 
 <style>
 * {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
 }
 
 body {
+  margin: 0;
   font-family: Arial, sans-serif;
-  background: #f3f6fc;
-  color: #172554;
-}
-
-header {
-  background: #102c54;
-  color: white;
-  padding: 22px 8%;
+  background: linear-gradient(135deg,#102c54,#2563eb);
+  min-height: 100vh;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
+  justify-content: center;
+  padding: 20px;
 }
 
-.logo {
-  font-size: 23px;
+.login-box {
+  background: white;
+  width: 100%;
+  max-width: 400px;
+  padding: 35px;
+  border-radius: 18px;
+  box-shadow: 0 15px 40px #0004;
+}
+
+h1 {
+  text-align: center;
+  color: #123b70;
+}
+
+p {
+  text-align: center;
+  color: #64748b;
+}
+
+label {
+  display: block;
+  margin: 18px 0 7px;
   font-weight: bold;
 }
 
-nav a {
-  color: white;
-  text-decoration: none;
-  margin-left: 20px;
-}
-
-.hero {
-  padding: 85px 8%;
-  text-align: center;
-  background: linear-gradient(135deg,#123b70,#2563eb);
-  color: white;
-}
-
-.hero h1 {
-  font-size: 42px;
-  margin-bottom: 20px;
-}
-
-.hero p {
-  font-size: 18px;
-  margin-bottom: 28px;
+input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 16px;
 }
 
 button {
-  background: #facc15;
-  color: #172554;
+  width: 100%;
+  padding: 14px;
+  margin-top: 25px;
+  background: #1764b0;
+  color: white;
   border: none;
-  padding: 14px 27px;
   border-radius: 8px;
-  font-weight: bold;
+  font-size: 16px;
   cursor: pointer;
 }
 
-.services {
-  padding: 55px 8%;
+button:hover {
+  background: #123b70;
+}
+
+#message {
+  margin-top: 18px;
   text-align: center;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 22px;
-  margin-top: 30px;
-}
-
-.card {
-  background: white;
-  padding: 30px 20px;
-  border-radius: 14px;
-  box-shadow: 0 5px 20px #00000010;
-}
-
-.card h3 {
-  margin: 15px 0;
-  color: #1764b0;
-}
-
-.card p {
-  color: #64748b;
-  line-height: 1.6;
-}
-
-footer {
-  background: #102c54;
-  color: white;
-  text-align: center;
-  padding: 25px;
-}
-
-@media(max-width:700px) {
-  .hero h1 {
-    font-size: 30px;
-  }
-
-  .cards {
-    grid-template-columns: 1fr;
-  }
-
-  nav a {
-    margin: 5px;
-    display: inline-block;
-  }
+  font-weight: bold;
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <div class="logo">MY WEBSITE</div>
-  <nav>
-    <a href="#home">Bosh sahifa</a>
-    <a href="#services">Xizmatlar</a>
-    <a href="#contact">Aloqa</a>
-  </nav>
-</header>
+<div class="login-box">
+  <h1>MY WEBSITE</h1>
+  <p>Tizimga kirish</p>
 
-<section class="hero" id="home">
-  <h1>Kelajak sari birinchi qadam!</h1>
-  <p>Biz zamonaviy va innovatsion veb-saytlar yaratamiz.</p>
- <button id="startBtn" onclick="welcome()">
-  Boshlash
-</button>
-</section>
+  <form id="loginForm">
 
-<section class="services" id="services">
-  <h2>Bizning imkoniyatlarimiz</h2>
+    <label>Email manzilingiz</label>
+    <input
+      type="email"
+      id="email"
+      placeholder="example@gmail.com"
+      required
+    >
 
-  <div class="cards">
-    <div class="card">
-      <div style="font-size:35px">🌐</div>
-      <h3>Web Design</h3>
-      <p>Zamonaviy va chiroyli veb-saytlar.</p>
-    </div>
+    <label>Parolingiz</label>
+    <input
+      type="password"
+      id="password"
+      placeholder="Parolni kiriting"
+      required
+      minlength="6"
+    >
 
-    <div class="card">
-      <div style="font-size:35px">💻</div>
-      <h3>Dasturlash</h3>
-      <p>HTML, CSS va JavaScript asosida loyihalar.</p>
-    </div>
+    <button type="submit">Kirish</button>
 
-    <div class="card">
-      <div style="font-size:35px">🚀</div>
-      <h3>Innovatsiya</h3>
-      <p>Yangi texnologiyalar bilan ishlash.</p>
-    </div>
-  </div>
-</section>
+  </form>
 
-<footer id="contact">
-  © 2026 My Website. Barcha huquqlar himoyalangan.
-</footer>
+  <div id="message"></div>
+</div>
 
-let count = 0;
+<script>
+document.getElementById("loginForm")
+.addEventListener("submit", function(event) {
 
-function welcome() {
-    count++;
+  event.preventDefault();
 
-    alert("Siz tugmani " + count + "-marta bosdingiz!");
+  let email = document.getElementById("email").value;
+  let password = document.getElementById("password").value;
 
-    document.getElementById("startBtn").innerText =
-        "Bosildi: " + count;
-}
+  let message = document.getElementById("message");
+
+  if (!email || password.length < 6) {
+    message.style.color = "red";
+    message.innerText = "Ma'lumotlarni tekshiring!";
+  } else {
+    message.style.color = "green";
+    message.innerText =
+      "Ma'lumotlar qabul qilindi!";
+  }
+
+});
+</script>
+
 </body>
 </html>
